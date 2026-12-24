@@ -26,7 +26,7 @@ window.addEventListener('storage',e=>{if(e.key===FK)favNotify()});
 async function syncFavorites(s){
  const snapshot=favRead(),pending=Object.values(snapshot).filter(r=>r.op);
  const base='/rest/v1/study_favorites';
- if(pending.length)await req(base+'?on_conflict=user_id,chapter,question_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(pending.map(({op,...r})=>({...r,user_id:s.user_id})))},s.access_token);
+ if(pending.length)await req(base+'?on_conflict=user_id,chapter,question_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body:JSON.stringify(pending.map(({op,...r})=>({...r,user_id:s.user_id})))},s.access_token);
  const rows=await req(base+'?select=chapter,question_id,module,active,stem&user_id=eq.'+encodeURIComponent(s.user_id),{},s.access_token);
  const latest=favRead();
  for(const r of pending){const k=favKey(r.chapter,r.question_id);if(latest[k]?.op===r.op)delete latest[k].op}
