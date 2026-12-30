@@ -22,7 +22,7 @@ const Q=data.questions.filter(q=>q.module===moduleId).map(q=>[q.id,q.type,q.stem
 if(Q.length!==mod.count||Q.some(q=>q[3].length!==5))throw Error('模块数据校验失败');
 document.querySelector('header a').textContent='第十章 · '+mod.title;
 document.querySelector('header a').href='./chapter10-menu.html?v=10';
-const L='ABCDE', total=data.questions.length,key='physiology-public9_'+moduleId.toLowerCase()+'_v2';
+const L='ABCDE', total=data.questions.length,key='physiology-public10_'+moduleId.toLowerCase()+'_v2';
 const $=id=>document.getElementById(id);
 let state={i:0,first:{},pending:{}};
 try{let s=JSON.parse(localStorage.getItem(key));if(s&&s.first&&s.pending&&Number.isInteger(s.i)&&s.i>=0&&s.i<Q.length)state=s}catch(e){}
